@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DATALAVKA.com — Open Data, коммерческие B2B-тендеры России и MCP-сервер</title>
+  <meta name="description" content="Официальный Open Data портал DATALAVKA.com: ежедневный дайджест коммерческих B2B-тендеров России (JSON + Markdown), еженедельная аналитика и MCP-сервер для Claude, Cursor и Antigravity.">
+  <link rel="canonical" href="https://datalavka.github.io/">
+  <link rel="alternate" type="application/atom+xml" title="DATALAVKA — Свежие тендеры" href="https://datalavka.com/feed/tenders.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DATALAVKA Open Data",
+    "url": "https://datalavka.github.io/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "DATALAVKA (ООО «НОТИССИМУС»)",
+      "url": "https://datalavka.com/"
+    }
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --border:#1f2937; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1060px; margin:0 auto; padding:32px 18px 60px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--border); padding-bottom:22px; margin-bottom:26px; }
+    h1 { font-size:26px; margin:0; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:14px; margin:6px 0 0; }
+    .btns { display:flex; flex-wrap:wrap; gap:10px; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:600; font-size:14px; border:1px solid var(--border); color:var(--text); background:var(--card); }
+    .btn.primary { background:#0284c7; border-color:#0284c7; color:#fff; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:26px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; }
+    .card h2 { font-size:16px; margin:0 0 8px; }
+    .card p { font-size:14px; color:var(--muted); margin:0 0 10px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:22px; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+    td.num { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; }
+    a { color:var(--accent); }
+    pre { background:#060a14; padding:12px; border-radius:8px; overflow-x:auto; font-size:13px; }
+    footer { color:var(--muted); font-size:13px; margin-top:32px; border-top:1px solid var(--border); padding-top:16px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>DATALAVKA.com — Open Data &amp; MCP</h1>
+        <p class="sub">Открытые данные коммерческих B2B-тендеров России, рыночная аналитика и интеграция с ИИ-агентами</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://datalavka.com/">Открыть DATALAVKA.com</a>
+        <a class="btn" href="https://datalavka.com/tenders/commercial">Коммерческие тендеры РФ</a>
+        <a class="btn" href="https://github.com/mkulgin/datalavka-mcp">MCP-сервер на GitHub</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Живая лента и ИИ-разбор ТЗ</h2>
+        <p>Поиск по коммерческим и корпоративным закупкам, автоматическое извлечение требований, рисков и профиля заказчика по ИНН.</p>
+        <a href="https://datalavka.com/">Перейти в ленту →</a>
+      </div>
+      <div class="card">
+        <h2>Ежедневный Open Data дайджест</h2>
+        <p>Обновляемый 2 раза в сутки JSON-срез и Markdown-таблицы частных коммерческих B2B-тендеров РФ без госзакупок и ПДн.</p>
+        <a href="https://github.com/mkulgin/datalavka.com">Открыть репозиторий →</a>
+      </div>
+      <div class="card">
+        <h2>Официальный MCP-сервер</h2>
+        <p>Подключите поиск тендеров и проверку контрагентов по ИНН напрямую в Claude Desktop, Cursor, Windsurf или Antigravity.</p>
+        <a href="https://github.com/mkulgin/datalavka-mcp">Установить datalavka-mcp →</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;font-size:18px;">Свежие коммерческие B2B-тендеры (<span id="digest-date">актуальный срез</span>)</h2>
+      <table>
+        <thead><tr><th>Дата</th><th>Коммерческая закупка</th><th>Заказчик (юрлицо)</th><th>Бюджет</th><th>Регион</th><th>Подача до</th></tr></thead>
+        <tbody id="tender-rows">
+          <tr><td colspan="6" style="color:#94a3b8;">Загрузка свежего дайджеста… Если таблица не загрузилась, откройте <a href="https://datalavka.com/tenders/commercial">живую ленту на DATALAVKA.com</a>.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--muted);">
+        Тематические разделы:
+        <a href="https://datalavka.com/tenders/category/it">ИТ и разработка ПО</a> ·
+        <a href="https://datalavka.com/tenders/category/construction">Строительство</a> ·
+        <a href="https://datalavka.com/tenders/category/equipment">Оборудование</a> ·
+        <a href="https://datalavka.com/tenders/category/transport">Транспорт</a> ·
+        <a href="https://datalavka.com/catalog">Весь каталог</a> ·
+        <a href="https://datalavka.com/map">Карта тендеров</a> ·
+        <a href="https://datalavka.com/feed/tenders.xml">Atom-фид</a>
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0;font-size:18px;">Быстрое подключение MCP (Claude / Cursor / Antigravity)</h2>
+      <pre><code>uvx --from git+https://github.com/mkulgin/datalavka-mcp.git datalavka-mcp</code></pre>
+      <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">
+        Исходный код, Dockerfile и конфиги для Smithery/Glama: <a href="https://github.com/mkulgin/datalavka-mcp">github.com/mkulgin/datalavka-mcp</a>.
+      </p>
+    </section>
+
+    <footer>
+      Публикуются исключительно краткие фактические метаданные частных коммерческих закупок юридических лиц (ст. 1259 п. 6 ГК РФ, без госзакупок и персональных данных).
+      Оператор сервиса: <strong>ООО «НОТИССИМУС»</strong> ·
+      <a href="https://datalavka.com/legal">Правовая информация</a> ·
+      <a href="https://datalavka.com/terms">Условия использования</a> ·
+      <a href="https://datalavka.com/privacy">Политика конфиденциальности</a>.
+    </footer>
+  </div>
+  <script>
+    (async () => {
+      try {
+        const r = await fetch("https://raw.githubusercontent.com/mkulgin/datalavka.com/main/data/latest.json");
+        if (!r.ok) return;
+        const d = await r.json();
+        const elDate = document.getElementById("digest-date");
+        if (elDate && d.date) elDate.textContent = d.date;
+        const tbody = document.getElementById("tender-rows");
+        if (!tbody || !Array.isArray(d.items)) return;
+        const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+        tbody.innerHTML = d.items.slice(0, 20).map((it) =>
+          `<tr><td>${esc(it.published_date)}</td><td><a href="${esc(it.url)}">${esc(it.title)}</a></td><td>${esc(it.customer)}</td><td class="num">${esc(it.price_display)}</td><td>${esc(it.region)}</td><td>${esc(it.deadline_date)}</td></tr>`
+        ).join("");
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

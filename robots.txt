@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://datalavka.github.io/sitemap.xml
